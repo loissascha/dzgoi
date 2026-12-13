@@ -14,7 +14,7 @@ func main() {
 	err := goi.Run(
 		goi.Options{
 			Title:  "Hello World",
-			Width:  800,
+			Width:  900,
 			Height: 500,
 			Theme:  &theme,
 		}, gui.Run)

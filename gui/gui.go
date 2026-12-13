@@ -41,6 +41,8 @@ func (gui *gui) Run(ui *goi.UI) {
 	if left.Button("favorites", "Favorites") {
 		gui.page = PageFavorites
 	}
+	if left.Button("direct_connect", "Direct Connect") {
+	}
 	// left.Progress(1.0)
 
 	gui.drawFavorites(right)
@@ -62,7 +64,16 @@ func (gui *gui) drawFavorites(ui *goi.UI) {
 		return
 	}
 
-	for _, f := range favorites {
-		ui.Label(fmt.Sprintf("%s  |  %s", f.Name, f.Address))
+	if len(favorites) == 0 {
+		ui.Label("No Favorites yet.")
+	}
+
+	for i, f := range favorites {
+		split := ui.Split(goi.Flex(1), goi.Fixed(100))
+		split[0].Label(fmt.Sprintf("%s  |  %s", f.Name, f.Address))
+		if split[1].Button(fmt.Sprintf("connect_favorite_%d", i), "Connect") {
+			fmt.Println("Connect to", f.Name)
+		}
+		ui.Separator()
 	}
 }
