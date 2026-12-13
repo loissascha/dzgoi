@@ -1,8 +1,6 @@
 package gui
 
 import (
-	"fmt"
-
 	"github.com/loissascha/dzgoi/dz"
 	"github.com/loissascha/goi"
 )
@@ -21,9 +19,21 @@ type gui struct {
 }
 
 func NewGUI(theme *goi.Theme, dz *dz.DZ) *gui {
+	defaultPage := PageDirectConnect
+
+	if dz.Configured {
+		favorites, err := dz.Favorites()
+		if err != nil {
+			panic(err)
+		}
+		if len(favorites) > 0 {
+			defaultPage = PageFavorites
+		}
+	}
+
 	return &gui{
 		theme: theme,
-		page:  PageFavorites,
+		page:  defaultPage,
 		dz:    dz,
 	}
 }
@@ -49,27 +59,6 @@ func (gui *gui) Run(ui *goi.UI) {
 
 func (gui *gui) drawConfigure(ui *goi.UI) {
 	ui.Label("TODO: Draw Config setup")
-}
-
-func (gui *gui) drawFavorites(ui *goi.UI) {
-	favorites, err := gui.dz.Favorites()
-	if err != nil {
-		ui.Label(err.Error())
-		return
-	}
-
-	if len(favorites) == 0 {
-		ui.Label("No Favorites yet.")
-	}
-
-	for i, f := range favorites {
-		split := ui.Split(goi.Flex(1), goi.Fixed(100))
-		split[0].Label(fmt.Sprintf("%s  |  %s", f.Name, f.Address))
-		if split[1].Button(fmt.Sprintf("connect_favorit_%d", i), "Connect") {
-			fmt.Println("Connect to", f.Name)
-		}
-		ui.Separator()
-	}
 }
 
 func (gui *gui) drawLeftButtons(ui *goi.UI) {
