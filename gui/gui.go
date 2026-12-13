@@ -4,15 +4,15 @@ import (
 	"github.com/loissascha/goi"
 )
 
-type Page int
+type page int
 
 const (
-	PageFavorites Page = iota
+	PageFavorites page = iota
 )
 
 type gui struct {
 	theme *goi.Theme
-	page  Page
+	page  page
 }
 
 func NewGUI(theme *goi.Theme) *gui {
