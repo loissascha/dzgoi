@@ -17,7 +17,9 @@ func NewGUI(theme *goi.Theme) *gui {
 func (gui *gui) Run(ui *goi.UI) {
 
 	mainSplit := ui.Split(goi.Fixed(150), goi.Flex(1))
+	left := mainSplit[0]
+	right := mainSplit[1]
 
-	mainSplit[0].Button("left_b", "Left")
-	mainSplit[1].Label("Label Right")
+	left.Button("left_b", "Left")
+	right.Label("Label Right")
 }
