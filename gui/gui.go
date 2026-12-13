@@ -1,6 +1,8 @@
 package gui
 
 import (
+	"fmt"
+
 	"github.com/loissascha/dzgoi/dz"
 	"github.com/loissascha/goi"
 )
@@ -49,8 +51,18 @@ func (gui *gui) drawConfigure(ui *goi.UI) {
 }
 
 func (gui *gui) drawFavorites(ui *goi.UI) {
-	previous := ui.Theme.Text
-	ui.Theme.Text = ui.Theme.Accent
-	ui.Label("Favorites")
-	ui.Theme.Text = previous
+	// previous := ui.Theme.Text
+	// ui.Theme.Text = ui.Theme.Accent
+	// ui.Label("Favorites")
+	// ui.Theme.Text = previous
+
+	favorites, err := gui.dz.Favorites()
+	if err != nil {
+		ui.Label(err.Error())
+		return
+	}
+
+	for _, f := range favorites {
+		ui.Label(fmt.Sprintf("%s  |  %s", f.Name, f.Address))
+	}
 }
