@@ -11,6 +11,7 @@ type page int
 
 const (
 	PageFavorites page = iota
+	PageDirectConnect
 )
 
 type gui struct {
@@ -38,12 +39,33 @@ func (gui *gui) Run(ui *goi.UI) {
 	left := mainSplit[0]
 	right := mainSplit[1]
 
+	buttonBg := ui.Theme.Surface
+	hoverDefault := ui.Theme.Hover
+	textFg := ui.Theme.Text
+
+	if gui.page == PageFavorites {
+		left.Theme.Surface = ui.Theme.Accent
+		left.Theme.Hover = ui.Theme.Accent
+		left.Theme.Text = ui.Theme.Background
+	}
 	if left.Button("favorites", "Favorites") {
 		gui.page = PageFavorites
 	}
-	if left.Button("direct_connect", "Direct Connect") {
+	left.Theme.Surface = buttonBg
+	left.Theme.Text = textFg
+	left.Theme.Hover = hoverDefault
+
+	if gui.page == PageDirectConnect {
+		left.Theme.Surface = ui.Theme.Accent
+		left.Theme.Hover = ui.Theme.Accent
+		left.Theme.Text = ui.Theme.Background
 	}
-	// left.Progress(1.0)
+	if left.Button("direct_connect", "Direct Connect") {
+		gui.page = PageDirectConnect
+	}
+	left.Theme.Surface = buttonBg
+	left.Theme.Text = textFg
+	left.Theme.Hover = hoverDefault
 
 	gui.drawFavorites(right)
 }
