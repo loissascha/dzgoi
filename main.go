@@ -1,13 +1,15 @@
 package main
 
 import (
+	"github.com/loissascha/dzgoi/dz"
 	"github.com/loissascha/dzgoi/gui"
 	"github.com/loissascha/goi"
 )
 
 func main() {
 	theme := goi.Dark()
-	gui := gui.NewGUI(&theme)
+	dz := dz.NewDZ()
+	gui := gui.NewGUI(&theme, dz)
 
 	err := goi.Run(
 		goi.Options{

@@ -2,7 +2,10 @@ module github.com/loissascha/dzgoi
 
 go 1.27.4
 
-require github.com/loissascha/goi v0.0.0-20261213185712-86a4798331f8
+require (
+	github.com/loissascha/dzli v0.0.0-20261213201729-6ba72280f049
+	github.com/loissascha/goi v0.0.0-20261213185712-86a4798331f8
+)
 
 require (
 	github.com/Zyko0/go-sdl3 v0.1.4 // indirect
@@ -15,6 +18,7 @@ require (
 	github.com/gogpu/gputypes v0.9.2 // indirect
 	github.com/gogpu/naga v0.22.7 // indirect
 	github.com/gogpu/wgpu v0.35.6 // indirect
+	github.com/pelletier/go-toml/v2 v2.2.4 // indirect
 	golang.org/x/image v0.41.0 // indirect
 	golang.org/x/sys v0.48.0 // indirect
 	golang.org/x/text v0.37.0 // indirect

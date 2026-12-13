@@ -1,6 +1,7 @@
 package gui
 
 import (
+	"github.com/loissascha/dzgoi/dz"
 	"github.com/loissascha/goi"
 )
 
@@ -13,12 +14,14 @@ const (
 type gui struct {
 	theme *goi.Theme
 	page  page
+	dz    *dz.DZ
 }
 
-func NewGUI(theme *goi.Theme) *gui {
+func NewGUI(theme *goi.Theme, dz *dz.DZ) *gui {
 	return &gui{
 		theme: theme,
 		page:  PageFavorites,
+		dz:    dz,
 	}
 }
 
