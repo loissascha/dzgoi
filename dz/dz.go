@@ -3,8 +3,8 @@ package dz
 import "github.com/loissascha/dzli"
 
 type DZ struct {
-	client     *dzli.Client
-	configured bool
+	Client     *dzli.Client
+	Configured bool
 }
 
 func NewDZ() *DZ {
@@ -19,7 +19,7 @@ func NewDZ() *DZ {
 	}
 
 	return &DZ{
-		client:     client,
-		configured: configured,
+		Client:     client,
+		Configured: configured,
 	}
 }

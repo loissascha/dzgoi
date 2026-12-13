@@ -27,6 +27,11 @@ func NewGUI(theme *goi.Theme, dz *dz.DZ) *gui {
 
 func (gui *gui) Run(ui *goi.UI) {
 
+	if !gui.dz.Configured {
+		gui.drawConfigure(ui)
+		return
+	}
+
 	mainSplit := ui.Split(goi.Fixed(150), goi.Flex(1))
 	left := mainSplit[0]
 	right := mainSplit[1]
@@ -37,6 +42,10 @@ func (gui *gui) Run(ui *goi.UI) {
 	// left.Progress(1.0)
 
 	gui.drawFavorites(right)
+}
+
+func (gui *gui) drawConfigure(ui *goi.UI) {
+	ui.Label("TODO: Draw Config setup")
 }
 
 func (gui *gui) drawFavorites(ui *goi.UI) {
