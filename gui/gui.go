@@ -73,29 +73,26 @@ func (gui *gui) drawFavorites(ui *goi.UI) {
 }
 
 func (gui *gui) drawLeftButtons(ui *goi.UI) {
+	gui.drawLeftButton(ui, PageDirectConnect, "Direct Connect", func() {
+		gui.page = PageDirectConnect
+	})
+	gui.drawLeftButton(ui, PageFavorites, "Favorites", func() {
+		gui.page = PageFavorites
+	})
+}
+
+func (gui *gui) drawLeftButton(ui *goi.UI, page page, label string, action func()) {
 	buttonBg := ui.Theme.Surface
 	hoverDefault := ui.Theme.Hover
 	textFg := ui.Theme.Text
 
-	if gui.page == PageFavorites {
+	if gui.page == page {
 		ui.Theme.Surface = ui.Theme.Accent
 		ui.Theme.Hover = ui.Theme.Accent
 		ui.Theme.Text = ui.Theme.Background
 	}
-	if ui.Button("favorites", "Favorites") {
-		gui.page = PageFavorites
-	}
-	ui.Theme.Surface = buttonBg
-	ui.Theme.Text = textFg
-	ui.Theme.Hover = hoverDefault
-
-	if gui.page == PageDirectConnect {
-		ui.Theme.Surface = ui.Theme.Accent
-		ui.Theme.Hover = ui.Theme.Accent
-		ui.Theme.Text = ui.Theme.Background
-	}
-	if ui.Button("direct_connect", "Direct Connect") {
-		gui.page = PageDirectConnect
+	if ui.Button(label, label) {
+		action()
 	}
 	ui.Theme.Surface = buttonBg
 	ui.Theme.Text = textFg
