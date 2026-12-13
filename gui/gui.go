@@ -39,35 +39,12 @@ func (gui *gui) Run(ui *goi.UI) {
 	left := mainSplit[0]
 	right := mainSplit[1]
 
-	buttonBg := ui.Theme.Surface
-	hoverDefault := ui.Theme.Hover
-	textFg := ui.Theme.Text
+	gui.drawLeftButtons(left)
 
-	if gui.page == PageFavorites {
-		left.Theme.Surface = ui.Theme.Accent
-		left.Theme.Hover = ui.Theme.Accent
-		left.Theme.Text = ui.Theme.Background
+	switch gui.page {
+	case PageFavorites:
+		gui.drawFavorites(right)
 	}
-	if left.Button("favorites", "Favorites") {
-		gui.page = PageFavorites
-	}
-	left.Theme.Surface = buttonBg
-	left.Theme.Text = textFg
-	left.Theme.Hover = hoverDefault
-
-	if gui.page == PageDirectConnect {
-		left.Theme.Surface = ui.Theme.Accent
-		left.Theme.Hover = ui.Theme.Accent
-		left.Theme.Text = ui.Theme.Background
-	}
-	if left.Button("direct_connect", "Direct Connect") {
-		gui.page = PageDirectConnect
-	}
-	left.Theme.Surface = buttonBg
-	left.Theme.Text = textFg
-	left.Theme.Hover = hoverDefault
-
-	gui.drawFavorites(right)
 }
 
 func (gui *gui) drawConfigure(ui *goi.UI) {
@@ -75,11 +52,6 @@ func (gui *gui) drawConfigure(ui *goi.UI) {
 }
 
 func (gui *gui) drawFavorites(ui *goi.UI) {
-	// previous := ui.Theme.Text
-	// ui.Theme.Text = ui.Theme.Accent
-	// ui.Label("Favorites")
-	// ui.Theme.Text = previous
-
 	favorites, err := gui.dz.Favorites()
 	if err != nil {
 		ui.Label(err.Error())
@@ -93,9 +65,39 @@ func (gui *gui) drawFavorites(ui *goi.UI) {
 	for i, f := range favorites {
 		split := ui.Split(goi.Flex(1), goi.Fixed(100))
 		split[0].Label(fmt.Sprintf("%s  |  %s", f.Name, f.Address))
-		if split[1].Button(fmt.Sprintf("connect_favorite_%d", i), "Connect") {
+		if split[1].Button(fmt.Sprintf("connect_favorit_%d", i), "Connect") {
 			fmt.Println("Connect to", f.Name)
 		}
 		ui.Separator()
 	}
+}
+
+func (gui *gui) drawLeftButtons(ui *goi.UI) {
+	buttonBg := ui.Theme.Surface
+	hoverDefault := ui.Theme.Hover
+	textFg := ui.Theme.Text
+
+	if gui.page == PageFavorites {
+		ui.Theme.Surface = ui.Theme.Accent
+		ui.Theme.Hover = ui.Theme.Accent
+		ui.Theme.Text = ui.Theme.Background
+	}
+	if ui.Button("favorites", "Favorites") {
+		gui.page = PageFavorites
+	}
+	ui.Theme.Surface = buttonBg
+	ui.Theme.Text = textFg
+	ui.Theme.Hover = hoverDefault
+
+	if gui.page == PageDirectConnect {
+		ui.Theme.Surface = ui.Theme.Accent
+		ui.Theme.Hover = ui.Theme.Accent
+		ui.Theme.Text = ui.Theme.Background
+	}
+	if ui.Button("direct_connect", "Direct Connect") {
+		gui.page = PageDirectConnect
+	}
+	ui.Theme.Surface = buttonBg
+	ui.Theme.Text = textFg
+	ui.Theme.Hover = hoverDefault
 }
