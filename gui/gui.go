@@ -1,8 +1,6 @@
 package gui
 
 import (
-	"fmt"
-
 	"github.com/loissascha/goi"
 )
 
@@ -17,9 +15,9 @@ func NewGUI(theme *goi.Theme) *gui {
 }
 
 func (gui *gui) Run(ui *goi.UI) {
-	count := 0
-	ui.Label(fmt.Sprintf("Counter: %d", count))
-	if ui.Button("increment", "Add one") {
-		count++
-	}
+
+	mainSplit := ui.Split(goi.Fixed(150), goi.Flex(1))
+
+	mainSplit[0].Button("left_b", "Left")
+	mainSplit[1].Label("Label Right")
 }
