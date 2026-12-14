@@ -27,7 +27,7 @@ func (gui *gui) drawFavorites(ui *goi.UI) {
 			gui.dz.Client.Connect(context.TODO(), f.Target, dzli.ConnectOptions{
 				OnProgress: func(e dzli.Event) {
 					fmt.Println("__________")
-					fmt.Println("Connect On Progress. Phase:", e.Phase)
+					fmt.Println("Connect OnProgress. Phase:", e.Phase)
 					fmt.Println("Ready:", e.Snapshot.Ready())
 					for _, i := range e.Snapshot.Items {
 						fmt.Println("Mod:", i.Mod.Name)
