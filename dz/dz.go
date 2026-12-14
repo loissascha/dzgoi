@@ -3,9 +3,10 @@ package dz
 import "github.com/loissascha/dzli"
 
 type DZ struct {
-	Client     *dzli.Client
-	Configured bool
-	favorites  []dzli.Favorite
+	Client      *dzli.Client
+	Configured  bool
+	favorites   []dzli.Favorite
+	playerInfos map[dzli.Target]string
 }
 
 func NewDZ() *DZ {
@@ -33,4 +34,8 @@ func (dz *DZ) Favorites() ([]dzli.Favorite, error) {
 	var err error
 	dz.favorites, err = dz.Client.Favorites()
 	return dz.favorites, err
+}
+
+func (dz *DZ) PlayerInfoString(target dzli.Target) string {
+	return ""
 }
