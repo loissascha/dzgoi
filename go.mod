@@ -4,7 +4,7 @@ go 1.27.4
 
 require (
 	github.com/loissascha/dzli v0.0.0-20261213201729-6ba72280f049
-	github.com/loissascha/goi v0.0.0-20261213185712-86a4798331f8
+	github.com/loissascha/goi v0.0.0-20261214133438-adc42b228bc1
 )
 
 require (
@@ -13,6 +13,7 @@ require (
 	github.com/ebitengine/purego v0.10.2 // indirect
 	github.com/go-webgpu/goffi v0.6.8 // indirect
 	github.com/go-webgpu/webgpu v0.5.5 // indirect
+	github.com/godbus/dbus/v5 v5.2.4 // indirect
 	github.com/gogpu/gogpu v0.56.0 // indirect
 	github.com/gogpu/gpucontext v0.32.1 // indirect
 	github.com/gogpu/gputypes v0.9.2 // indirect
