@@ -24,10 +24,12 @@ func (gui *gui) drawFavorites(ui *goi.UI) {
 		split[0].Label(fmt.Sprintf("%s  |  %s", f.Name, f.Address))
 		if split[1].Button(fmt.Sprintf("connect_favorit_%d", i), "Connect") {
 			fmt.Println("Connect to", f.Name)
+			gui.connecting = true
 			gui.dz.Client.Connect(context.TODO(), f.Target, dzli.ConnectOptions{
 				OnProgress: func(e dzli.Event) {
 					fmt.Println("__________")
 					fmt.Println("Connect OnProgress. Phase:", e.Phase)
+					gui.connecting_phase = string(e.Phase)
 					fmt.Println("Ready:", e.Snapshot.Ready())
 					for _, i := range e.Snapshot.Items {
 						fmt.Println("Mod:", i.Mod.Name)

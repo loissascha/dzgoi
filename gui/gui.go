@@ -15,7 +15,10 @@ const (
 type gui struct {
 	theme *goi.Theme
 	page  page
-	dz    *dz.DZ
+
+	dz               *dz.DZ
+	connecting       bool
+	connecting_phase string
 }
 
 func NewGUI(theme *goi.Theme, dz *dz.DZ) *gui {
@@ -34,7 +37,9 @@ func NewGUI(theme *goi.Theme, dz *dz.DZ) *gui {
 	return &gui{
 		theme: theme,
 		page:  defaultPage,
-		dz:    dz,
+
+		dz:         dz,
+		connecting: false,
 	}
 }
 
@@ -42,6 +47,11 @@ func (gui *gui) Run(ui *goi.UI) {
 
 	if !gui.dz.Configured {
 		gui.drawConfigure(ui)
+		return
+	}
+
+	if gui.connecting {
+		gui.drawConnecting(ui)
 		return
 	}
 
