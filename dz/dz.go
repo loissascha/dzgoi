@@ -1,12 +1,18 @@
 package dz
 
-import "github.com/loissascha/dzli"
+import (
+	"context"
+	"fmt"
+	"time"
+
+	"github.com/loissascha/dzli"
+)
 
 type DZ struct {
 	Client      *dzli.Client
 	Configured  bool
 	favorites   []dzli.Favorite
-	playerInfos map[dzli.Target]string
+	playerInfos map[dzli.Target]*string
 }
 
 func NewDZ() *DZ {
@@ -21,8 +27,9 @@ func NewDZ() *DZ {
 	}
 
 	return &DZ{
-		Client:     client,
-		Configured: configured,
+		Client:      client,
+		Configured:  configured,
+		playerInfos: map[dzli.Target]*string{},
 	}
 }
 
@@ -40,6 +47,28 @@ func (dz *DZ) Favorites() ([]dzli.Favorite, error) {
 	return dz.favorites, err
 }
 
-func (dz *DZ) PlayerInfoString(target dzli.Target) string {
-	return ""
+func (dz *DZ) PlayerInfoString(target dzli.Target) *string {
+	pi, found := dz.playerInfos[target]
+	if found {
+		return pi
+	}
+
+	s := "0/0"
+	dz.playerInfos[target] = &s
+
+	go func() {
+		for {
+			fmt.Println("updating player info string for ", target.Address)
+			ctx, _ := context.WithTimeout(context.Background(), 5*time.Second)
+			si, err := dz.Client.QueryInfo(ctx, target)
+			if err != nil {
+				fmt.Println("error getting player info", err)
+				return
+			}
+			*dz.playerInfos[target] = fmt.Sprintf("%d/%d", si.Players, si.MaxPlayers)
+			time.Sleep(20 * time.Second)
+		}
+	}()
+
+	return &s
 }

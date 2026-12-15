@@ -19,10 +19,11 @@ func (gui *gui) drawFavorites(ui *goi.UI) {
 		}
 
 		for i, f := range favorites {
-			split := u.Split(goi.Flex(1), goi.Fixed(100))
+			split := u.Split(goi.Flex(1), goi.Fixed(80), goi.Fixed(80))
 
-			split[0].Label(fmt.Sprintf("%s  |  %s", f.Name, gui.dz.PlayerInfoString(f.Target)))
-			if split[1].Button(fmt.Sprintf("select_favorit_%d", i), "Select") {
+			split[0].Label(fmt.Sprintf("%s", f.Name))
+			split[1].Label(fmt.Sprintf("%s", *gui.dz.PlayerInfoString(f.Target)))
+			if split[2].Button(fmt.Sprintf("select_favorit_%d", i), "Select") {
 				gui.selectedFavorite = &f
 			}
 			u.Separator()
