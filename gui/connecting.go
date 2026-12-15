@@ -45,6 +45,9 @@ func (gui *gui) drawDirectConnect(ui *goi.UI) {
 
 	gui.draw_label_with_accent(ui, "Favorites")
 	ui.Checkbox("add_to_favorites", "Add to Favorites", &gui.direct_connect_add_to_favorites)
+	if gui.direct_connect_add_to_favorites {
+		ui.TextField("favorite_name", "Favorite Name", &gui.direct_connect_favorite_name)
+	}
 
 	ui.Separator()
 
@@ -52,10 +55,26 @@ func (gui *gui) drawDirectConnect(ui *goi.UI) {
 
 	if btnSplit[1].Button("direct_connect_btn", "Connect") {
 		fmt.Println("connect button pressed...")
+
 		target, err := dzli.NewTarget(fmt.Sprintf("%s:%d", gui.direct_connect_address, gui.direct_connect_game_port), gui.direct_connect_query_port)
 		if err != nil {
 			panic(err)
 		}
+
+		if gui.direct_connect_add_to_favorites {
+			if gui.direct_connect_favorite_name == "" {
+				panic("Name is empty!")
+			}
+			err := gui.dz.Client.AddFavorite(dzli.Favorite{
+				Name:   gui.direct_connect_favorite_name,
+				Target: target,
+			})
+			if err != nil {
+				panic(err)
+			}
+			fmt.Println("Added server to favorites.")
+		}
+
 		gui.connect_to_server(target)
 	}
 }

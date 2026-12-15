@@ -35,6 +35,7 @@ type gui struct {
 	direct_connect_game_port        int
 	direct_connect_query_port       int
 	direct_connect_add_to_favorites bool
+	direct_connect_favorite_name    string
 }
 
 func NewGUI(theme *goi.Theme, dz *dz.DZ) *gui {
