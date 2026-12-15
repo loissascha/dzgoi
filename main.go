@@ -1,25 +1,37 @@
 package main
 
 import (
+	"bytes"
+	_ "embed"
+	"image"
+	"image/png"
+
 	"github.com/loissascha/dzgoi/dz"
 	"github.com/loissascha/dzgoi/gui"
 	"github.com/loissascha/goi"
 )
+
+//go:embed dzgoi.png
+var iconData []byte
 
 func main() {
 	theme := goi.Dark()
 	dz := dz.NewDZ()
 	gui := gui.NewGUI(&theme, dz)
 
+	icon := appIcon()
+
 	app := goi.NewApp(goi.AppOptions{
 		ID:                    "com.dzgoi.app",
 		Name:                  "DZGOI",
 		QuitOnLastWindowClose: true,
+		Icon:                  icon,
 	})
 	app.OpenWindow(
 		goi.Options{
 			Title:       "DZGOI - DayZ Connection Helper",
 			AppID:       "com.dzgoi.app",
+			Icon:        icon,
 			Width:       600,
 			Height:      800,
 			Theme:       &theme,
@@ -31,4 +43,15 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
+}
+
+func appIcon() image.Image {
+	var icon image.Image
+	var err error
+
+	icon, err = png.Decode(bytes.NewReader(iconData))
+	if err != nil {
+		panic(err)
+	}
+	return icon
 }
