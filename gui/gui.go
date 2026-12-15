@@ -1,10 +1,7 @@
 package gui
 
 import (
-	"fmt"
-
 	"github.com/loissascha/dzgoi/dz"
-	"github.com/loissascha/dzli"
 	"github.com/loissascha/goi"
 )
 
@@ -23,9 +20,10 @@ type gui struct {
 	connecting       bool
 	connecting_phase string
 
-	direct_connect_address    string
-	direct_connect_game_port  int
-	direct_connect_query_port int
+	direct_connect_address          string
+	direct_connect_game_port        int
+	direct_connect_query_port       int
+	direct_connect_add_to_favorites bool
 }
 
 func NewGUI(theme *goi.Theme, dz *dz.DZ) *gui {
@@ -74,30 +72,4 @@ func (gui *gui) Run(ui *goi.UI) {
 
 func (gui *gui) drawConfigure(ui *goi.UI) {
 	ui.Label("TODO: Draw Config setup")
-}
-
-func (gui *gui) drawDirectConnect(ui *goi.UI) {
-	ui.Label("Address:")
-	ui.TextField("address", "", &gui.direct_connect_address)
-
-	ui.Separator()
-
-	split := ui.Split(goi.Flex(1), goi.Flex(1))
-
-	split[0].Label("Game Port:")
-	split[0].NumberField("game_port", &gui.direct_connect_game_port, 0, 99999)
-
-	split[1].Label("Query Port:")
-	split[1].NumberField("query_port", &gui.direct_connect_query_port, 0, 99999)
-
-	ui.Separator()
-
-	if ui.Button("direct_connect_btn", "Connect") {
-		fmt.Println("connect button pressed...")
-		target, err := dzli.NewTarget(fmt.Sprintf("%s:%d", gui.direct_connect_address, gui.direct_connect_game_port), gui.direct_connect_query_port)
-		if err != nil {
-			panic(err)
-		}
-		gui.connect_to_server(target)
-	}
 }

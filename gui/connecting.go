@@ -12,6 +12,44 @@ func (gui *gui) drawConnecting(ui *goi.UI) {
 	ui.Label(fmt.Sprintf("Phase: %s", gui.connecting_phase))
 }
 
+func (gui *gui) drawDirectConnect(ui *goi.UI) {
+	gui.draw_label_with_accent(ui, "Address")
+	ui.TextField("address", "", &gui.direct_connect_address)
+
+	ui.Separator()
+
+	gui.draw_label_with_accent(ui, "Game Port")
+	ui.NumberField("game_port", &gui.direct_connect_game_port, 0, 99999)
+
+	gui.draw_label_with_accent(ui, "Query Port")
+	ui.NumberField("query_port", &gui.direct_connect_query_port, 0, 99999)
+
+	ui.Separator()
+
+	gui.draw_label_with_accent(ui, "Favorites")
+	ui.Checkbox("add_to_favorites", "Add to Favorites", &gui.direct_connect_add_to_favorites)
+
+	ui.Separator()
+
+	btnSplit := ui.Split(goi.Flex(1), goi.Fixed(150))
+
+	if btnSplit[1].Button("direct_connect_btn", "Connect") {
+		fmt.Println("connect button pressed...")
+		target, err := dzli.NewTarget(fmt.Sprintf("%s:%d", gui.direct_connect_address, gui.direct_connect_game_port), gui.direct_connect_query_port)
+		if err != nil {
+			panic(err)
+		}
+		gui.connect_to_server(target)
+	}
+}
+
+func (gui *gui) draw_label_with_accent(ui *goi.UI, label string) {
+	p := ui.Theme.Text
+	ui.Theme.Text = ui.Theme.Accent
+	ui.Label(label)
+	ui.Theme.Text = p
+}
+
 func (gui *gui) connect_to_server(target dzli.Target) {
 	gui.connecting = true
 	gui.dz.Client.Connect(context.TODO(), target, dzli.ConnectOptions{
