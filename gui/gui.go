@@ -8,8 +8,8 @@ import (
 type page int
 
 const (
-	PageFavorites page = iota
-	PageDirectConnect
+	PageDirectConnect page = 0
+	PageFavorites     page = 1
 )
 
 type gui struct {
@@ -19,6 +19,10 @@ type gui struct {
 	dz               *dz.DZ
 	connecting       bool
 	connecting_phase string
+
+	direct_connect_address    string
+	direct_connect_game_port  int
+	direct_connect_query_port int
 }
 
 func NewGUI(theme *goi.Theme, dz *dz.DZ) *gui {
@@ -55,15 +59,13 @@ func (gui *gui) Run(ui *goi.UI) {
 		return
 	}
 
-	mainSplit := ui.Split(goi.Fixed(150), goi.Flex(1))
-	left := mainSplit[0]
-	right := mainSplit[1]
-
-	gui.drawLeftButtons(left)
+	ui.Tabs("main_tabs", []string{"Direct Connect", "Favorites"}, (*int)(&gui.page))
 
 	switch gui.page {
+	case PageDirectConnect:
+		gui.drawDirectConnect(ui)
 	case PageFavorites:
-		gui.drawFavorites(right)
+		gui.drawFavorites(ui)
 	}
 }
 
@@ -71,29 +73,17 @@ func (gui *gui) drawConfigure(ui *goi.UI) {
 	ui.Label("TODO: Draw Config setup")
 }
 
-func (gui *gui) drawLeftButtons(ui *goi.UI) {
-	gui.drawLeftButton(ui, PageDirectConnect, "Direct Connect", func() {
-		gui.page = PageDirectConnect
-	})
-	gui.drawLeftButton(ui, PageFavorites, "Favorites", func() {
-		gui.page = PageFavorites
-	})
-}
+func (gui *gui) drawDirectConnect(ui *goi.UI) {
+	ui.Label("Address:")
+	ui.TextField("address", "", &gui.direct_connect_address)
 
-func (gui *gui) drawLeftButton(ui *goi.UI, page page, label string, action func()) {
-	buttonBg := ui.Theme.Surface
-	hoverDefault := ui.Theme.Hover
-	textFg := ui.Theme.Text
+	ui.Separator()
 
-	if gui.page == page {
-		ui.Theme.Surface = ui.Theme.Accent
-		ui.Theme.Hover = ui.Theme.Accent
-		ui.Theme.Text = ui.Theme.Background
-	}
-	if ui.Button(label, label) {
-		action()
-	}
-	ui.Theme.Surface = buttonBg
-	ui.Theme.Text = textFg
-	ui.Theme.Hover = hoverDefault
+	split := ui.Split(goi.Flex(1), goi.Flex(1))
+
+	split[0].Label("Game Port:")
+	split[0].NumberField("game_port", &gui.direct_connect_game_port, 0, 99999)
+
+	split[1].Label("Query Port:")
+	split[1].NumberField("query_port", &gui.direct_connect_query_port, 0, 99999)
 }
