@@ -24,6 +24,8 @@ github.com/loissascha/dzli v0.0.0-20261213201729-6ba72280f049 h1:v6NgGI/RLtG6XiF
 github.com/loissascha/dzli v0.0.0-20261213201729-6ba72280f049/go.mod h1:zhqb/U9vS9/fiPcFvlJQ1X9HvK4JcCVWmfKv4K+SyO4=
 github.com/loissascha/goi v0.0.0-20261214133438-adc42b228bc1 h1:jncDrHTsdE/+Bbw4EK9ILuslqjFibuZ6xAEJqtoCqJE=
 github.com/loissascha/goi v0.0.0-20261214133438-adc42b228bc1/go.mod h1:h9GCmgJf66Vh5UGmrvVGnN38aEDbcM/pFJKYmrLEEAA=
+github.com/loissascha/goi v0.4.1 h1:OACLeE+aILJI48F593HE5HS3KiHnkU/dW++D480zfVs=
+github.com/loissascha/goi v0.4.1/go.mod h1:h9GCmgJf66Vh5UGmrvVGnN38aEDbcM/pFJKYmrLEEAA=
 github.com/pelletier/go-toml/v2 v2.2.4 h1:mye9XuhQ6gvn5h28+VilKrrPoQVanw5PMw/TB0t5Ec4=
 github.com/pelletier/go-toml/v2 v2.2.4/go.mod h1:2gIqNv+qfxSVS7cM2xJQKtLSTLUE9V8t9Stt+h56mCY=
 golang.org/x/image v0.41.0 h1:8wS72eGJMJaBxK6okTzd4WaXumUlTVlb753MlsSvTCo=

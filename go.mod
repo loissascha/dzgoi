@@ -4,7 +4,7 @@ go 1.27.4
 
 require (
 	github.com/loissascha/dzli v0.0.0-20261213201729-6ba72280f049
-	github.com/loissascha/goi v0.0.0-20261214133438-adc42b228bc1
+	github.com/loissascha/goi v0.4.1
 )
 
 require (
