@@ -17,9 +17,9 @@ var iconData []byte
 func main() {
 	theme := goi.Dark()
 	theme.Accent = goi.Color{
-		R: 233,
-		G: 63,
-		B: 8,
+		R: 248,
+		G: 116,
+		B: 74,
 		A: 255,
 	}
 	dz := dz.NewDZ()

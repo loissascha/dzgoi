@@ -100,10 +100,10 @@ func (gui *gui) drawDirectConnect(ui *goi.UI) {
 }
 
 func (gui *gui) drawLabelWithAccent(ui *goi.UI, label string) {
-	p := ui.Theme.Text
-	ui.Theme.Text = ui.Theme.Accent
+	// p := ui.Theme.Text
+	// ui.Theme.Text = ui.Theme.Accent
 	ui.Label(label)
-	ui.Theme.Text = p
+	// ui.Theme.Text = p
 }
 
 func (gui *gui) connectToServer(name string, target dzli.Target) {
