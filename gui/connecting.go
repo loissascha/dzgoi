@@ -3,6 +3,7 @@ package gui
 import (
 	"context"
 	"fmt"
+	"os"
 
 	"github.com/loissascha/dzli"
 	"github.com/loissascha/goi"
@@ -76,6 +77,11 @@ func (gui *gui) connect_to_server(target dzli.Target) {
 				gui.connecting_phase = string(e.Phase)
 				fmt.Println("Ready:", e.Snapshot.Ready())
 				fmt.Println("__________")
+
+				if gui.connecting_phase == "handed_off" {
+					fmt.Println("Succesfully started game. Closing launcher.")
+					os.Exit(0)
+				}
 			},
 			OnSubscriptions: func(ctx context.Context, snapshot dzli.Snapshot, open func(context.Context, uint64) error, refresh func() dzli.Snapshot) error {
 				fmt.Println("Connect OnSubscriptions", snapshot)
