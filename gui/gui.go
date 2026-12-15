@@ -33,6 +33,8 @@ type gui struct {
 	connectingOpenFunc    func(context.Context, uint64) error
 	connectingRefreshFunc func() dzli.Snapshot
 
+	selectedFavorite *dzli.Favorite
+
 	directConnectAddress        string
 	directConnectGamePort       int
 	directConnectQueryPort      int

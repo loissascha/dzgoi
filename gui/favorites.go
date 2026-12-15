@@ -13,18 +13,34 @@ func (gui *gui) drawFavorites(ui *goi.UI) {
 		return
 	}
 
-	if len(favorites) == 0 {
-		ui.Label("No Favorites yet.")
-	}
-
-	for i, f := range favorites {
-		split := ui.Split(goi.Flex(1), goi.Fixed(100))
-
-		split[0].Label(fmt.Sprintf("%s  |  %s  |  %s", f.Name, gui.dz.PlayerInfoString(f.Target), f.Address))
-		if split[1].Button(fmt.Sprintf("connect_favorit_%d", i), "Connect") {
-			fmt.Println("Connect to", f.Name)
-			gui.connectToServer(f.Name, f.Target)
+	ui.ScrollArea("favorites_scroll_area", 300, nil, func(u *goi.UI) {
+		if len(favorites) == 0 {
+			u.Label("No Favorites yet.")
 		}
+
+		for i, f := range favorites {
+			split := u.Split(goi.Flex(1), goi.Fixed(100))
+
+			split[0].Label(fmt.Sprintf("%s  |  %s", f.Name, gui.dz.PlayerInfoString(f.Target)))
+			if split[1].Button(fmt.Sprintf("select_favorit_%d", i), "Select") {
+				gui.selectedFavorite = &f
+			}
+			u.Separator()
+		}
+	})
+
+	if gui.selectedFavorite != nil {
+		ui.Label(gui.selectedFavorite.Name)
+		ui.Label(fmt.Sprintf("Address: %s", gui.selectedFavorite.Address))
 		ui.Separator()
+
+		if ui.Button(fmt.Sprintf("connect_favorit"), "Connect") {
+			gui.connectToServer(gui.selectedFavorite.Name, gui.selectedFavorite.Target)
+		}
+		if ui.Button("delete_favorite", "Remove Favorite") {
+			gui.dz.Client.RemoveFavorite(gui.selectedFavorite.Address)
+			gui.selectedFavorite = nil
+			gui.dz.ResetFavorites()
+		}
 	}
 }

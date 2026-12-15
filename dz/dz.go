@@ -26,6 +26,10 @@ func NewDZ() *DZ {
 	}
 }
 
+func (dz *DZ) ResetFavorites() {
+	dz.favorites = nil
+}
+
 func (dz *DZ) Favorites() ([]dzli.Favorite, error) {
 	if dz.favorites != nil {
 		return dz.favorites, nil
