@@ -1,7 +1,10 @@
 package gui
 
 import (
+	"context"
+
 	"github.com/loissascha/dzgoi/dz"
+	"github.com/loissascha/dzli"
 	"github.com/loissascha/goi"
 )
 
@@ -12,13 +15,21 @@ const (
 	PageFavorites     page = 1
 )
 
+type mod struct {
+	id   uint64
+	name string
+}
+
 type gui struct {
 	theme *goi.Theme
 	page  page
 
-	dz               *dz.DZ
-	connecting       bool
-	connecting_phase string
+	dz                      *dz.DZ
+	connecting              bool
+	connecting_phase        string
+	connecting_missing_mods []mod
+	connecting_open_func    func(context.Context, uint64) error
+	connecting_refresh_func func() dzli.Snapshot
 
 	direct_connect_address          string
 	direct_connect_game_port        int
