@@ -64,7 +64,7 @@ func (dz *DZ) PlayerInfoString(target dzli.Target) *string {
 				fmt.Println("error getting player info", err)
 				return
 			}
-			*dz.playerInfos[target] = fmt.Sprintf("%d/%d", si.Players, si.MaxPlayers)
+			s = fmt.Sprintf("%d/%d", si.Players, si.MaxPlayers)
 			time.Sleep(20 * time.Second)
 		}
 	}()
