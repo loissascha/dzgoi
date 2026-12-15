@@ -58,7 +58,6 @@ func (dz *DZ) PlayerInfoString(target dzli.Target) *string {
 
 	go func() {
 		for {
-			fmt.Println("updating player info string for ", target.Address)
 			ctx, _ := context.WithTimeout(context.Background(), 5*time.Second)
 			si, err := dz.Client.QueryInfo(ctx, target)
 			if err != nil {
