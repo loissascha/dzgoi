@@ -10,7 +10,10 @@ import (
 )
 
 func (gui *gui) drawConnecting(ui *goi.UI) {
-	ui.Label(gui.connecting_phase)
+	p := ui.Theme.FontSize
+	ui.Theme.FontSize = 58
+	ui.Spinner(gui.connecting_phase)
+	ui.Theme.FontSize = p
 
 	if len(gui.connecting_missing_mods) > 0 {
 		ui.Separator()
@@ -25,7 +28,7 @@ func (gui *gui) drawConnecting(ui *goi.UI) {
 			split := ui.Split(goi.Fixed(30), goi.Flex(1), goi.Fixed(150))
 
 			if mod.clicked {
-				split[0].Label("✓")
+				split[0].Spinner("")
 			}
 
 			split[1].Label(mod.name)
