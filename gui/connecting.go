@@ -10,6 +10,22 @@ import (
 
 func (gui *gui) drawConnecting(ui *goi.UI) {
 	ui.Label(fmt.Sprintf("Phase: %s", gui.connecting_phase))
+
+	gui.draw_label_with_accent(ui, "Missing Mods:")
+
+	first := true
+	for _, mod := range gui.connecting_missing_mods {
+		if first {
+			ui.Separator()
+		}
+		first = false
+
+		split := ui.Split(goi.Flex(1), goi.Fixed(150))
+		split[0].Label(mod.name)
+		if split[1].Button(fmt.Sprintf("mod_%d", mod.id), "Open") {
+			gui.connecting_open_func(context.TODO(), mod.id)
+		}
+	}
 }
 
 func (gui *gui) drawDirectConnect(ui *goi.UI) {
