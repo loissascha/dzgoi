@@ -4,7 +4,7 @@ go 1.27.4
 
 require (
 	github.com/loissascha/dzli v0.0.0-20261213201729-6ba72280f049
-	github.com/loissascha/goi v0.4.2
+	github.com/loissascha/goi v0.5.0
 )
 
 require (
@@ -20,7 +20,9 @@ require (
 	github.com/gogpu/naga v0.22.7 // indirect
 	github.com/gogpu/wgpu v0.35.6 // indirect
 	github.com/pelletier/go-toml/v2 v2.2.4 // indirect
+	github.com/srwiley/oksvg v0.1.0 // indirect
+	github.com/srwiley/rasterx v0.0.0-20261128054241-78f2104be592 // indirect
 	golang.org/x/image v0.41.0 // indirect
 	golang.org/x/sys v0.48.0 // indirect
-	golang.org/x/text v0.37.0 // indirect
+	golang.org/x/text v0.44.0 // indirect
 )
