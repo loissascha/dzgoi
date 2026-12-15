@@ -16,8 +16,9 @@ const (
 )
 
 type mod struct {
-	id   uint64
-	name string
+	id      uint64
+	name    string
+	clicked bool
 }
 
 type gui struct {

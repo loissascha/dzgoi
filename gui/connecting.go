@@ -16,16 +16,22 @@ func (gui *gui) drawConnecting(ui *goi.UI) {
 		ui.Separator()
 		gui.draw_label_with_accent(ui, "Missing Mods:")
 		first := true
-		for _, mod := range gui.connecting_missing_mods {
+		for i, mod := range gui.connecting_missing_mods {
 			if first {
 				ui.Separator()
 			}
 			first = false
 
-			split := ui.Split(goi.Flex(1), goi.Fixed(150))
-			split[0].Label(mod.name)
-			if split[1].Button(fmt.Sprintf("mod_%d", mod.id), "Open") {
+			split := ui.Split(goi.Fixed(30), goi.Flex(1), goi.Fixed(150))
+
+			if mod.clicked {
+				split[0].Label("✓")
+			}
+
+			split[1].Label(mod.name)
+			if split[2].Button(fmt.Sprintf("mod_%d", mod.id), "Open") {
 				gui.connecting_open_func(context.TODO(), mod.id)
+				gui.connecting_missing_mods[i].clicked = true
 			}
 		}
 	}
