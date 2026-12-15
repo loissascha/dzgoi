@@ -25,18 +25,19 @@ type gui struct {
 	theme *goi.Theme
 	page  page
 
-	dz                      *dz.DZ
-	connecting              bool
-	connecting_phase        string
-	connecting_missing_mods []mod
-	connecting_open_func    func(context.Context, uint64) error
-	connecting_refresh_func func() dzli.Snapshot
+	dz                    *dz.DZ
+	connecting            bool
+	connectingServerName  string
+	connectingPhase       string
+	connectingMissingMods []mod
+	connectingOpenFunc    func(context.Context, uint64) error
+	connectingRefreshFunc func() dzli.Snapshot
 
-	direct_connect_address          string
-	direct_connect_game_port        int
-	direct_connect_query_port       int
-	direct_connect_add_to_favorites bool
-	direct_connect_favorite_name    string
+	directConnectAddress        string
+	directConnectGamePort       int
+	directConnectQueryPort      int
+	directConnectAddToFavorites bool
+	directConnectFavoriteName   string
 }
 
 func NewGUI(theme *goi.Theme, dz *dz.DZ) *gui {

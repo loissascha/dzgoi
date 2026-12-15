@@ -10,16 +10,19 @@ import (
 )
 
 func (gui *gui) drawConnecting(ui *goi.UI) {
+
+	ui.Label(fmt.Sprintf("Connecting to %s", gui.connectingServerName))
+
 	p := ui.Theme.FontSize
 	ui.Theme.FontSize = 58
-	ui.Spinner(gui.connecting_phase)
+	ui.Spinner(gui.connectingPhase)
 	ui.Theme.FontSize = p
 
-	if len(gui.connecting_missing_mods) > 0 {
+	if len(gui.connectingMissingMods) > 0 {
 		ui.Separator()
-		gui.draw_label_with_accent(ui, "Missing Mods:")
+		gui.drawLabelWithAccent(ui, "Missing Mods:")
 		first := true
-		for i, mod := range gui.connecting_missing_mods {
+		for i, mod := range gui.connectingMissingMods {
 			if first {
 				ui.Separator()
 			}
@@ -33,31 +36,31 @@ func (gui *gui) drawConnecting(ui *goi.UI) {
 
 			split[1].Label(mod.name)
 			if split[2].Button(fmt.Sprintf("mod_%d", mod.id), "Open") {
-				gui.connecting_open_func(context.TODO(), mod.id)
-				gui.connecting_missing_mods[i].clicked = true
+				gui.connectingOpenFunc(context.TODO(), mod.id)
+				gui.connectingMissingMods[i].clicked = true
 			}
 		}
 	}
 }
 
 func (gui *gui) drawDirectConnect(ui *goi.UI) {
-	gui.draw_label_with_accent(ui, "Address")
-	ui.TextField("address", "", &gui.direct_connect_address)
+	gui.drawLabelWithAccent(ui, "Address")
+	ui.TextField("address", "", &gui.directConnectAddress)
 
 	ui.Separator()
 
-	gui.draw_label_with_accent(ui, "Game Port")
-	ui.NumberField("game_port", &gui.direct_connect_game_port, 0, 99999)
+	gui.drawLabelWithAccent(ui, "Game Port")
+	ui.NumberField("game_port", &gui.directConnectGamePort, 0, 99999)
 
-	gui.draw_label_with_accent(ui, "Query Port")
-	ui.NumberField("query_port", &gui.direct_connect_query_port, 0, 99999)
+	gui.drawLabelWithAccent(ui, "Query Port")
+	ui.NumberField("query_port", &gui.directConnectQueryPort, 0, 99999)
 
 	ui.Separator()
 
-	gui.draw_label_with_accent(ui, "Favorites")
-	ui.Checkbox("add_to_favorites", "Add to Favorites", &gui.direct_connect_add_to_favorites)
-	if gui.direct_connect_add_to_favorites {
-		ui.TextField("favorite_name", "Favorite Name", &gui.direct_connect_favorite_name)
+	gui.drawLabelWithAccent(ui, "Favorites")
+	ui.Checkbox("add_to_favorites", "Add to Favorites", &gui.directConnectAddToFavorites)
+	if gui.directConnectAddToFavorites {
+		ui.TextField("favorite_name", "Favorite Name", &gui.directConnectFavoriteName)
 	}
 
 	ui.Separator()
@@ -67,17 +70,19 @@ func (gui *gui) drawDirectConnect(ui *goi.UI) {
 	if btnSplit[1].Button("direct_connect_btn", "Connect") {
 		fmt.Println("connect button pressed...")
 
-		target, err := dzli.NewTarget(fmt.Sprintf("%s:%d", gui.direct_connect_address, gui.direct_connect_game_port), gui.direct_connect_query_port)
+		target, err := dzli.NewTarget(fmt.Sprintf("%s:%d", gui.directConnectAddress, gui.directConnectGamePort), gui.directConnectQueryPort)
 		if err != nil {
 			panic(err)
 		}
 
-		if gui.direct_connect_add_to_favorites {
-			if gui.direct_connect_favorite_name == "" {
+		serverName := ""
+		if gui.directConnectAddToFavorites {
+			if gui.directConnectFavoriteName == "" {
 				panic("Name is empty!")
 			}
+			serverName = gui.directConnectFavoriteName
 			err := gui.dz.Client.AddFavorite(dzli.Favorite{
-				Name:   gui.direct_connect_favorite_name,
+				Name:   gui.directConnectFavoriteName,
 				Target: target,
 			})
 			if err != nil {
@@ -86,29 +91,34 @@ func (gui *gui) drawDirectConnect(ui *goi.UI) {
 			fmt.Println("Added server to favorites.")
 		}
 
-		gui.connect_to_server(target)
+		if serverName == "" {
+			serverName = target.Address
+		}
+
+		gui.connectToServer(serverName, target)
 	}
 }
 
-func (gui *gui) draw_label_with_accent(ui *goi.UI, label string) {
+func (gui *gui) drawLabelWithAccent(ui *goi.UI, label string) {
 	p := ui.Theme.Text
 	ui.Theme.Text = ui.Theme.Accent
 	ui.Label(label)
 	ui.Theme.Text = p
 }
 
-func (gui *gui) connect_to_server(target dzli.Target) {
+func (gui *gui) connectToServer(name string, target dzli.Target) {
 	go func() {
 		gui.connecting = true
+		gui.connectingServerName = name
 		gui.dz.Client.Connect(context.TODO(), target, dzli.ConnectOptions{
 			OnProgress: func(e dzli.Event) {
 				fmt.Println("__________")
 				fmt.Println("Connect OnProgress. Phase:", e.Phase)
-				gui.connecting_phase = string(e.Phase)
+				gui.connectingPhase = string(e.Phase)
 				fmt.Println("Ready:", e.Snapshot.Ready())
 				fmt.Println("__________")
 
-				if gui.connecting_phase == "handed_off" {
+				if gui.connectingPhase == "handed_off" {
 					fmt.Println("Succesfully started game. Closing launcher.")
 					os.Exit(0)
 				}
@@ -116,8 +126,8 @@ func (gui *gui) connect_to_server(target dzli.Target) {
 			OnSubscriptions: func(ctx context.Context, snapshot dzli.Snapshot, open func(context.Context, uint64) error, refresh func() dzli.Snapshot) error {
 				fmt.Println("Connect OnSubscriptions", snapshot)
 
-				gui.connecting_refresh_func = refresh
-				gui.connecting_open_func = open
+				gui.connectingRefreshFunc = refresh
+				gui.connectingOpenFunc = open
 
 				missing_mods := []mod{}
 				for _, i := range snapshot.Items {
@@ -129,7 +139,7 @@ func (gui *gui) connect_to_server(target dzli.Target) {
 						})
 					}
 				}
-				gui.connecting_missing_mods = missing_mods
+				gui.connectingMissingMods = missing_mods
 
 				return nil
 			},

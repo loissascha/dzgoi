@@ -23,7 +23,7 @@ func (gui *gui) drawFavorites(ui *goi.UI) {
 		split[0].Label(fmt.Sprintf("%s  |  %s  |  %s", f.Name, gui.dz.PlayerInfoString(f.Target), f.Address))
 		if split[1].Button(fmt.Sprintf("connect_favorit_%d", i), "Connect") {
 			fmt.Println("Connect to", f.Name)
-			gui.connect_to_server(f.Target)
+			gui.connectToServer(f.Name, f.Target)
 		}
 		ui.Separator()
 	}
