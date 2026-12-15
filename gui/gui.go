@@ -1,7 +1,10 @@
 package gui
 
 import (
+	"fmt"
+
 	"github.com/loissascha/dzgoi/dz"
+	"github.com/loissascha/dzli"
 	"github.com/loissascha/goi"
 )
 
@@ -86,4 +89,15 @@ func (gui *gui) drawDirectConnect(ui *goi.UI) {
 
 	split[1].Label("Query Port:")
 	split[1].NumberField("query_port", &gui.direct_connect_query_port, 0, 99999)
+
+	ui.Separator()
+
+	if ui.Button("direct_connect_btn", "Connect") {
+		fmt.Println("connect button pressed...")
+		target, err := dzli.NewTarget(fmt.Sprintf("%s:%d", gui.direct_connect_address, gui.direct_connect_game_port), gui.direct_connect_query_port)
+		if err != nil {
+			panic(err)
+		}
+		gui.connect_to_server(target)
+	}
 }
