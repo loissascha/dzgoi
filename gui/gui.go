@@ -57,8 +57,10 @@ func NewGUI(theme *goi.Theme, dz *dz.DZ) *gui {
 		theme: theme,
 		page:  defaultPage,
 
-		dz:         dz,
-		connecting: false,
+		dz: dz,
+
+		directConnectGamePort:  2302,
+		directConnectQueryPort: 2305,
 	}
 }
 
