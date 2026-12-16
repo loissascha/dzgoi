@@ -23,9 +23,11 @@ jobs:
       - name: Build Linux and macOS binaries
         run: |
           for arch in amd64 arm64; do
-            make build-linux build-mac GOARCH="$arch" VERSION="$GITHUB_REF_NAME"
+            make build-linux build-wayland build-mac GOARCH="$arch" VERSION="$GITHUB_REF_NAME"
           done
-          ./bin/dzgoi-linux-amd64-native --version | grep -Fx "Version: $GITHUB_REF_NAME"
+          for backend in native goiwayland; do
+            "./bin/dzgoi-linux-amd64-$backend" --version | grep -Fx "Version: $GITHUB_REF_NAME"
+          done
 
       - name: Generate SHA-256 checksums
         working-directory: bin
@@ -36,4 +38,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes \
+            --notes 'Linux: choose `goiwayland` for Wayland or `native` for X11.' \
             --title "DZGOI $GITHUB_REF_NAME" bin/dzgoi-* bin/checksums.txt
