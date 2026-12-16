@@ -20,6 +20,7 @@ func (gui *gui) drawFavorites(ui *goi.UI) {
 	ui.Table("favorites_table", []string{"Name", "Players"}, rows, &gui.selectedFavorite, 300)
 
 	if gui.selectedFavorite != -1 {
+
 		f := favorites[gui.selectedFavorite]
 		ui.Label(f.Name)
 		ui.Label(fmt.Sprintf("Address: %s", f.Address))
