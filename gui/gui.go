@@ -13,6 +13,7 @@ type page int
 const (
 	PageDirectConnect page = 0
 	PageFavorites     page = 1
+	PageProfile       page = 2
 )
 
 type mod struct {
@@ -26,6 +27,8 @@ type gui struct {
 	page  page
 
 	setup *setup
+
+	profileName string
 
 	dz                    *dz.DZ
 	connecting            bool
@@ -47,6 +50,7 @@ type gui struct {
 func NewGUI(theme *goi.Theme, dz *dz.DZ) *gui {
 	defaultPage := PageDirectConnect
 
+	profileName := ""
 	if dz.Configured {
 		favorites, err := dz.Favorites()
 		if err != nil {
@@ -55,11 +59,17 @@ func NewGUI(theme *goi.Theme, dz *dz.DZ) *gui {
 		if len(favorites) > 0 {
 			defaultPage = PageFavorites
 		}
+		cfg, err := dz.Client.Config()
+		if err != nil {
+			panic(err)
+		}
+		profileName = cfg.Profile
 	}
 
 	return &gui{
-		theme: theme,
-		page:  defaultPage,
+		theme:       theme,
+		page:        defaultPage,
+		profileName: profileName,
 
 		dz:               dz,
 		selectedFavorite: -1,
@@ -70,7 +80,6 @@ func NewGUI(theme *goi.Theme, dz *dz.DZ) *gui {
 }
 
 func (gui *gui) Run(ui *goi.UI) {
-
 	if !gui.dz.Configured {
 		if gui.setup == nil {
 			gui.setup = NewSetup(gui.dz)
@@ -84,12 +93,14 @@ func (gui *gui) Run(ui *goi.UI) {
 		return
 	}
 
-	ui.Tabs("main_tabs", []string{"Direct Connect", "Favorites"}, (*int)(&gui.page))
+	ui.Tabs("main_tabs", []string{"Direct Connect", "Favorites", "Profile"}, (*int)(&gui.page))
 
 	switch gui.page {
 	case PageDirectConnect:
 		gui.drawDirectConnect(ui)
 	case PageFavorites:
 		gui.drawFavorites(ui)
+	case PageProfile:
+		gui.drawProfile(ui)
 	}
 }
