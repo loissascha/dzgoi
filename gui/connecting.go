@@ -125,7 +125,7 @@ func (gui *gui) connectToServer(name string, target dzli.Target) {
 	go func() {
 		gui.connecting = true
 		gui.connectingServerName = name
-		gui.dz.Client.Connect(context.TODO(), target, dzli.ConnectOptions{
+		err := gui.dz.Client.Connect(context.TODO(), target, dzli.ConnectOptions{
 			OnProgress: func(e dzli.Event) {
 				fmt.Println("__________")
 				fmt.Println("Connect OnProgress. Phase:", e.Phase)
@@ -159,5 +159,8 @@ func (gui *gui) connectToServer(name string, target dzli.Target) {
 				return nil
 			},
 		})
+		if err != nil {
+			panic(err)
+		}
 	}()
 }
