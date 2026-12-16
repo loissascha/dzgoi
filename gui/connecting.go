@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"os"
+	"time"
 
 	"github.com/loissascha/dzli"
 	"github.com/loissascha/goi"
@@ -19,55 +20,69 @@ func (gui *gui) drawConnecting(ui *goi.UI) {
 	ui.Theme.FontSize = p
 
 	if len(gui.connectingMissingMods) > 0 {
-		ui.Separator()
-		gui.drawLabelWithAccent(ui, "Missing Mods:")
-		first := true
-		for i, mod := range gui.connectingMissingMods {
-			if first {
-				ui.Separator()
-			}
-			first = false
+		ui.GroupBox("Missing Mods", func(u *goi.UI) {
+			first := true
+			for i, mod := range gui.connectingMissingMods {
+				if first {
+					u.Separator()
+				}
+				first = false
 
-			split := ui.Split(goi.Fixed(30), goi.Flex(1), goi.Fixed(150))
+				split := u.Split(goi.Fixed(30), goi.Flex(1), goi.Fixed(150))
 
-			if mod.clicked {
-				split[0].Spinner("")
-			}
+				if mod.clicked {
+					split[0].Spinner("")
+				}
 
-			split[1].Label(mod.name)
-			if split[2].Button(fmt.Sprintf("mod_%d", mod.id), "Open") {
-				gui.connectingOpenFunc(context.TODO(), mod.id)
-				gui.connectingMissingMods[i].clicked = true
+				split[1].Label(mod.name)
+				if split[2].Button(fmt.Sprintf("mod_%d", mod.id), "Open") {
+					gui.connectingOpenFunc(context.TODO(), mod.id)
+					gui.connectingMissingMods[i].clicked = true
+				}
 			}
-		}
+		})
 	}
 }
 
 func (gui *gui) drawDirectConnect(ui *goi.UI) {
-	gui.drawLabelWithAccent(ui, "Address")
-	ui.TextField("address", "", &gui.directConnectAddress)
 
-	ui.Separator()
+	ui.GroupBox("Address", func(u *goi.UI) {
+		u.TextField("address", "", &gui.directConnectAddress)
+	})
 
-	gui.drawLabelWithAccent(ui, "Game Port")
-	ui.NumberField("game_port", &gui.directConnectGamePort, 0, 99999)
+	split := ui.Split(goi.Flex(1), goi.Flex(1))
 
-	gui.drawLabelWithAccent(ui, "Query Port")
-	ui.NumberField("query_port", &gui.directConnectQueryPort, 0, 99999)
+	split[0].GroupBox("Game Port", func(u *goi.UI) {
+		u.NumberField("game_port", &gui.directConnectGamePort, 0, 99999)
+	})
 
-	ui.Separator()
+	split[1].GroupBox("Query Port", func(u *goi.UI) {
+		u.NumberField("query_port", &gui.directConnectQueryPort, 0, 99999)
+	})
 
-	gui.drawLabelWithAccent(ui, "Favorites")
-	ui.Checkbox("add_to_favorites", "Add to Favorites", &gui.directConnectAddToFavorites)
-	if gui.directConnectAddToFavorites {
-		ui.TextField("favorite_name", "Favorite Name", &gui.directConnectFavoriteName)
-	}
-
-	ui.Separator()
+	ui.GroupBox("Favorites", func(u *goi.UI) {
+		u.Checkbox("add_to_favorites", "Add to Favorites", &gui.directConnectAddToFavorites)
+		if gui.directConnectAddToFavorites {
+			u.TextField("favorite_name", "Favorite Name", &gui.directConnectFavoriteName)
+		}
+	})
 
 	btnSplit := ui.Split(goi.Flex(1), goi.Fixed(150))
 
 	if btnSplit[1].Button("direct_connect_btn", "Connect") {
+
+		if gui.directConnectAddress == "" {
+			ui.Toast("Please provide a connection address", 10*time.Second)
+			return
+		}
+
+		if gui.directConnectAddToFavorites {
+			if gui.directConnectFavoriteName == "" {
+				ui.Toast("Please set a name to add this server to favorites!", 10*time.Second)
+				return
+			}
+		}
+
 		fmt.Println("connect button pressed...")
 
 		target, err := dzli.NewTarget(fmt.Sprintf("%s:%d", gui.directConnectAddress, gui.directConnectGamePort), gui.directConnectQueryPort)
