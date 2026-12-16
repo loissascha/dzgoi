@@ -31,7 +31,7 @@ func main() {
 	icon := appIcon()
 
 	app := goi.NewApp(goi.AppOptions{
-		ID:                    "com.dzgoi.app",
+		ID:                    "io.github.dzgoi",
 		Name:                  "DZGOI",
 		QuitOnLastWindowClose: true,
 		Icon:                  icon,
@@ -39,10 +39,10 @@ func main() {
 	app.OpenWindow(
 		goi.Options{
 			Title:       "DZGOI - DayZ Connection Helper",
-			AppID:       "com.dzgoi.app",
+			AppID:       "io.github.dzgoi",
 			Icon:        icon,
 			Width:       600,
-			Height:      800,
+			Height:      700,
 			Theme:       &theme,
 			Decorations: goi.DecorationsClient,
 		},
