@@ -15,7 +15,10 @@ import (
 var iconData []byte
 
 func main() {
-	theme := goi.Dark()
+	theme := goi.Light()
+	if goi.PrefersDark() {
+		theme = goi.Dark()
+	}
 	theme.Accent = goi.Color{
 		R: 248,
 		G: 116,
