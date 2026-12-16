@@ -20,19 +20,28 @@ func (gui *gui) drawFavorites(ui *goi.UI) {
 	ui.Table("favorites_table", []string{"Name", "Players"}, rows, &gui.selectedFavorite, 300)
 
 	if gui.selectedFavorite != -1 {
-
 		f := favorites[gui.selectedFavorite]
-		ui.Label(f.Name)
-		ui.Label(fmt.Sprintf("Address: %s", f.Address))
-		ui.Separator()
 
-		if ui.Button(fmt.Sprintf("connect_favorit"), "Connect") {
-			gui.connectToServer(f.Name, f.Target)
-		}
-		if ui.Button("delete_favorite", "Remove Favorite") {
-			gui.dz.Client.RemoveFavorite(f.Address)
-			gui.selectedFavorite = -1
-			gui.dz.ResetFavorites()
-		}
+		ui.GroupBox(f.Name, func(u *goi.UI) {
+			u.Label(fmt.Sprintf("Address: %s", f.Address))
+			u.Label(fmt.Sprintf("Players: %s", *gui.dz.PlayerInfoString(f.Target)))
+			u.Separator()
+
+			if u.Button(fmt.Sprintf("connect_favorit"), "Connect") {
+				gui.connectToServer(f.Name, f.Target)
+			}
+			if u.Button("delete_favorite", "Remove Favorite") {
+				gui.dz.Client.RemoveFavorite(f.Address)
+				gui.selectedFavorite = -1
+				gui.dz.ResetFavorites()
+			}
+		}, goi.PanelStyle{
+			Background:  goi.Solid(ui.Theme.Background),
+			Radius:      ui.Theme.Radius,
+			Padding:     ui.Theme.Padding,
+			BorderWidth: 1,
+			BorderColor: ui.Theme.Surface,
+		})
+
 	}
 }
