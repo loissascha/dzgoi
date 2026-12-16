@@ -33,7 +33,7 @@ type gui struct {
 	connectingOpenFunc    func(context.Context, uint64) error
 	connectingRefreshFunc func() dzli.Snapshot
 
-	selectedFavorite *dzli.Favorite
+	selectedFavorite int
 
 	directConnectAddress        string
 	directConnectGamePort       int
@@ -59,7 +59,8 @@ func NewGUI(theme *goi.Theme, dz *dz.DZ) *gui {
 		theme: theme,
 		page:  defaultPage,
 
-		dz: dz,
+		dz:               dz,
+		selectedFavorite: -1,
 
 		directConnectGamePort:  2302,
 		directConnectQueryPort: 2305,
