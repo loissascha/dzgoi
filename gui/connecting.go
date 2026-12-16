@@ -21,13 +21,7 @@ func (gui *gui) drawConnecting(ui *goi.UI) {
 
 	if len(gui.connectingMissingMods) > 0 {
 		ui.GroupBox("Missing Mods", func(u *goi.UI) {
-			first := true
 			for i, mod := range gui.connectingMissingMods {
-				if first {
-					u.Separator()
-				}
-				first = false
-
 				split := u.Split(goi.Fixed(30), goi.Flex(1), goi.Fixed(150))
 
 				if mod.clicked {
