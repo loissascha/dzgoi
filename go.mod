@@ -3,7 +3,7 @@ module github.com/loissascha/dzgoi
 go 1.27.4
 
 require (
-	github.com/loissascha/dzli v0.0.0-20261213201729-6ba72280f049
+	github.com/loissascha/dzli v1.2.1
 	github.com/loissascha/goi v0.7.1
 )
 
