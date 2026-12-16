@@ -25,6 +25,8 @@ type gui struct {
 	theme *goi.Theme
 	page  page
 
+	setup *setup
+
 	dz                    *dz.DZ
 	connecting            bool
 	connectingServerName  string
@@ -70,7 +72,10 @@ func NewGUI(theme *goi.Theme, dz *dz.DZ) *gui {
 func (gui *gui) Run(ui *goi.UI) {
 
 	if !gui.dz.Configured {
-		gui.drawConfigure(ui)
+		if gui.setup == nil {
+			gui.setup = NewSetup(gui.dz)
+		}
+		gui.setup.draw(ui)
 		return
 	}
 
@@ -87,8 +92,4 @@ func (gui *gui) Run(ui *goi.UI) {
 	case PageFavorites:
 		gui.drawFavorites(ui)
 	}
-}
-
-func (gui *gui) drawConfigure(ui *goi.UI) {
-	ui.Label("TODO: Draw Config setup")
 }

@@ -13,6 +13,7 @@ type DZ struct {
 	Configured  bool
 	favorites   []dzli.Favorite
 	playerInfos map[dzli.Target]*string
+	discovery   *dzli.Discovery
 }
 
 func NewDZ() *DZ {
@@ -31,6 +32,14 @@ func NewDZ() *DZ {
 		Configured:  configured,
 		playerInfos: map[dzli.Target]*string{},
 	}
+}
+
+func (dz *DZ) Discover() *dzli.Discovery {
+	if dz.discovery == nil {
+		d := dz.Client.Discover()
+		dz.discovery = &d
+	}
+	return dz.discovery
 }
 
 func (dz *DZ) ResetFavorites() {
