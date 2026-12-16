@@ -3,6 +3,8 @@ package main
 import (
 	"bytes"
 	_ "embed"
+	"flag"
+	"fmt"
 	"image"
 	"image/png"
 
@@ -14,7 +16,19 @@ import (
 //go:embed dzgoi.png
 var iconData []byte
 
+var version = "dev"
+
 func main() {
+
+	versionFlag := flag.Bool("version", false, "Show the version of dzgoi")
+
+	flag.Parse()
+
+	if *versionFlag {
+		fmt.Println("Version:", version)
+		return
+	}
+
 	theme := goi.Light()
 	if goi.PrefersDark() {
 		theme = goi.Dark()
