@@ -17,7 +17,15 @@ func (gui *gui) drawFavorites(ui *goi.UI) {
 	for _, f := range favorites {
 		rows = append(rows, []string{f.Name, *gui.dz.PlayerInfoString(f.Target)})
 	}
-	ui.Table("favorites_table", goi.TableColumns("Name", "Players"), rows, &gui.selectedFavorite, 300)
+	columns := []goi.TableColumn{
+		{Title: "Name"},
+		{Title: "Players", Width: goi.Fixed(130), Align: goi.AlignRight, HeaderAlign: goi.AlignRight},
+	}
+	ui.Table("favorites_table", columns, rows, &gui.selectedFavorite, 300, goi.TableStyle{
+		HeaderSeparator: ui.Theme.Hover,
+		RowSeparator:    ui.Theme.Hover,
+		ColumnSeparator: ui.Theme.Hover,
+	})
 
 	if gui.selectedFavorite != -1 {
 		f := favorites[gui.selectedFavorite]
