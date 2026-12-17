@@ -7,18 +7,16 @@ OUT ?= bin
 VERSION := $(shell git describe --tags --match 'v[0-9]*' --always --dirty 2>/dev/null || echo dev)
 LDFLAGS := -X main.version=$(VERSION)
 
-RUN_TARGETS := run run-sdl3 run-linux run-wayland run-linux-sdl3 run-mac run-mac-native run-mac-sdl3
+RUN_TARGETS := run run-sdl3 run-linux run-linux-sdl3 run-mac run-mac-sdl3
 BUILD_TARGETS := $(RUN_TARGETS:run%=build%)
 RELEASE_TARGETS := release-patch release-minor release-major
 TAGS = $(if $(BACKEND),-tags $(BACKEND))
 
 .PHONY: $(RUN_TARGETS) $(BUILD_TARGETS) $(RELEASE_TARGETS) build-all version help
 
-run-linux build-linux run-wayland build-wayland run-linux-sdl3 build-linux-sdl3: OS := linux
-run-mac build-mac run-mac-native build-mac-native run-mac-sdl3 build-mac-sdl3: OS := darwin
+run-linux build-linux run-linux-sdl3 build-linux-sdl3: OS := linux
+run-mac build-mac run-mac-sdl3 build-mac-sdl3: OS := darwin
 
-run-mac build-mac: BACKEND := goicocoa
-run-wayland build-wayland: BACKEND := goiwayland
 run-sdl3 build-sdl3 run-linux-sdl3 build-linux-sdl3 run-mac-sdl3 build-mac-sdl3: BACKEND := sdl3
 
 $(RUN_TARGETS):
@@ -26,9 +24,9 @@ $(RUN_TARGETS):
 	GOOS=$(OS) go run $(TAGS) -ldflags "$(LDFLAGS)" .
 
 $(BUILD_TARGETS):
-	GOOS=$(OS) go build $(TAGS) -ldflags "$(LDFLAGS)" -o $(OUT)/dzgoi-$(OS)-$(GOARCH)-$(or $(BACKEND),native) .
+	GOOS=$(OS) go build $(TAGS) -ldflags "$(LDFLAGS)" -o $(OUT)/dzgoi-$(OS)-$(GOARCH)$(if $(BACKEND),-$(BACKEND)) .
 
-build-all: build-linux build-wayland build-linux-sdl3 build-mac-native build-mac build-mac-sdl3
+build-all: build-linux build-mac
 
 version:
 	@echo "$(VERSION)"
@@ -54,13 +52,11 @@ $(RELEASE_TARGETS):
 
 help:
 	@echo "Use run on the matching OS or build to cross-compile:"
-	@echo "          GoGPU              Cocoa/Wayland            SDL3 (needs SDL 3.4)"
-	@echo "Host      run/build          -                        run-sdl3/build-sdl3"
-	@echo "Linux     run-linux          run-wayland              run-linux-sdl3"
-	@echo "          build-linux        build-wayland            build-linux-sdl3"
-	@echo "macOS     run-mac-native     run-mac                  run-mac-sdl3"
-	@echo "          build-mac-native   build-mac                build-mac-sdl3"
-	@echo "build-all builds all six variants in $(OUT)/ for $(GOARCH)."
+	@echo "Host      run / build"
+	@echo "Linux     run-linux / build-linux   (automatic Wayland or X11)"
+	@echo "macOS     run-mac / build-mac       (Cocoa)"
+	@echo "Append -sdl3 to any of these targets for SDL3 (needs SDL 3.4)."
+	@echo "build-all builds the Linux and macOS defaults in $(OUT)/ for $(GOARCH)."
 	@echo "Example: make build-all GOARCH=amd64"
 	@echo "version prints the Git version embedded by run and build targets."
 	@echo "release-patch, release-minor, release-major bump the latest stable tag"
