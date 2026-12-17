@@ -29,6 +29,10 @@ func main() {
 		return
 	}
 
+	go func() {
+		checkForUpdate()
+	}()
+
 	theme := goi.Light()
 	if goi.PrefersDark() {
 		theme = goi.Dark()
