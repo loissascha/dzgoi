@@ -12,7 +12,9 @@ func (gui *gui) drawProfile(ui *goi.UI) {
 		return
 	}
 
-	ui.TextField("profile_name", "", &gui.profileName)
+	ui.GroupBox("Profile Name", func(u *goi.UI) {
+		u.TextField("profile_name", "", &gui.profileName)
+	})
 
 	if cfg.Profile != gui.profileName {
 		if ui.Button("save_proofileNa", "Save Changes") {
