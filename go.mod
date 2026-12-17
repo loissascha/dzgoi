@@ -4,7 +4,7 @@ go 1.27.4
 
 require (
 	github.com/loissascha/dzli v1.2.1
-	github.com/loissascha/goi v0.7.1
+	github.com/loissascha/goi v0.8.0
 )
 
 require (
@@ -19,6 +19,7 @@ require (
 	github.com/gogpu/gputypes v0.9.3 // indirect
 	github.com/gogpu/naga v0.22.10 // indirect
 	github.com/gogpu/wgpu v0.35.12 // indirect
+	github.com/jezek/xgb v1.3.1 // indirect
 	github.com/pelletier/go-toml/v2 v2.2.4 // indirect
 	github.com/srwiley/oksvg v0.1.0 // indirect
 	github.com/srwiley/rasterx v0.0.0-20261128054241-78f2104be592 // indirect
