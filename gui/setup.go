@@ -2,6 +2,7 @@ package gui
 
 import (
 	"fmt"
+	"runtime"
 	"strings"
 
 	"github.com/loissascha/dzgoi/dz"
@@ -110,7 +111,12 @@ func (setup *setup) draw(ui *goi.UI) {
 		}
 	case 5:
 		ui.Label("Setup successful")
-		ui.Label("In Steam, enable Proton for DayZ and install the Proton BattlEye Runtime.")
+		switch runtime.GOOS {
+		case "linux":
+			ui.Label("In Steam, enable Proton for DayZ and install the Proton BattlEye Runtime.")
+		case "windows":
+			ui.Label("Use a writable NTFS drive for DayZ and keep Workshop mods on local drives.")
+		}
 		ui.Label("Launch DayZ once through Steam!")
 		ui.Label("Choose the DayZ client rather than the launcher.")
 		ui.Label("Please restart this Program!")

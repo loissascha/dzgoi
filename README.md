@@ -1,7 +1,11 @@
 # DZGOI
 
-DZGOI helps you join modded DayZ servers on Linux. When you connect, DZGOI checks which mods the server requires and shows you what’s missing. Also acts as a favorites list where you can save your most played servers.
+DZGOI helps you join modded DayZ servers. When you connect, DZGOI checks which mods the server requires and shows you what’s missing. You can also save your most played servers as favorites.
 
+## Installation
+
+1. Download and run DZGOI from [Releases](https://github.com/loissascha/dzgoi/releases/latest).
+2. Follow Setup instructions.
 
 ## Connect and save servers
 

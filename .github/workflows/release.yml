@@ -20,11 +20,12 @@ jobs:
         with:
           go-version-file: go.mod
 
-      - name: Build Linux and macOS binaries
+      - name: Build Linux, macOS and Windows (amd64 only) binaries
         run: |
           for arch in amd64 arm64; do
             make build-all GOARCH="$arch" VERSION="$GITHUB_REF_NAME"
           done
+          test -s bin/dzgoi-windows-amd64.exe
           ./bin/dzgoi-linux-amd64 --version | grep -Fx "Version: $GITHUB_REF_NAME"
 
       - name: Generate SHA-256 checksums
@@ -36,4 +37,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes \
+            --notes "Windows support is experimental (Windows 10/11 x64)." \
             --title "DZGOI $GITHUB_REF_NAME" bin/dzgoi-* bin/checksums.txt
