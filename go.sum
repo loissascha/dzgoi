@@ -26,6 +26,8 @@ github.com/loissascha/dzli v0.0.0-20261213201729-6ba72280f049 h1:v6NgGI/RLtG6XiF
 github.com/loissascha/dzli v0.0.0-20261213201729-6ba72280f049/go.mod h1:zhqb/U9vS9/fiPcFvlJQ1X9HvK4JcCVWmfKv4K+SyO4=
 github.com/loissascha/dzli v1.2.1 h1:MeOlaPFZbNY5CDXXplogopSLEvp0A9kDs8sRJ+hwHyw=
 github.com/loissascha/dzli v1.2.1/go.mod h1:zhqb/U9vS9/fiPcFvlJQ1X9HvK4JcCVWmfKv4K+SyO4=
+github.com/loissascha/dzli v1.3.0 h1:4ji7kaJ2TSN+NQ5fZFT365VVXsoYC4sKKshLyBIrz4U=
+github.com/loissascha/dzli v1.3.0/go.mod h1:zhqb/U9vS9/fiPcFvlJQ1X9HvK4JcCVWmfKv4K+SyO4=
 github.com/loissascha/goi v0.7.1 h1:DlvJdwUC7QMhdDW1tYbzVzm72KMBoXcVgyVLwqeV0/8=
 github.com/loissascha/goi v0.7.1/go.mod h1:RUy8eK7/UrujwTdr6RaggmntL3w8cJjR3kLH0WaRqYQ=
 github.com/loissascha/goi v0.8.0 h1:xZ/dkpS0x8X5P2g+0L/Z+EANOR1j2hTToFhgmD/HmnI=
