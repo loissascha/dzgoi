@@ -15,7 +15,7 @@ func (gui *gui) drawConnecting(ui *goi.UI) {
 	ui.Label(fmt.Sprintf("Connecting to %s", gui.connectingServerName))
 
 	p := ui.Theme.FontSize
-	ui.Theme.FontSize = 58
+	ui.Theme.FontSize = 32
 	ui.Spinner(gui.connectingPhase)
 	ui.Theme.FontSize = p
 
